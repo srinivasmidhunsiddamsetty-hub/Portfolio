@@ -1272,6 +1272,21 @@
     ::view-transition-group(*),
     ::view-transition-old(*),
     ::view-transition-new(*) { animation-duration: 340ms; }
+
+    /* ── Theme toggle: the same spot as on the home page ───────
+       There it shares a column with the case-study arrows. Measured to the
+       middle of the circle, because the circle is 44px there and 40px here
+       (34px on phones). Keep in step with --arrow-inset in morphism/home.css. */
+    :root { --home-side: clamp(28px, 6vw, 144px); --toggle-mid: 47px; --toggle-half: 20px; }
+    @supports (width: round(1px, 1px)) {
+      :root { --home-side: round(clamp(28px, 6vw, 144px), 1px); }
+    }
+    @media (max-width: 1150px) { :root { --toggle-mid: 39px; } }
+    @media (max-width: 600px)  { :root { --toggle-half: 17px; } }
+    @media (max-width: 480px)  { :root { --home-side: 22px; } }
+    nav.main-nav {
+      padding-right: calc(var(--home-side) + var(--toggle-mid) - var(--toggle-half) + max(0px, 100% - var(--max-content)));
+    }
   </style>
 </head>
 <body>

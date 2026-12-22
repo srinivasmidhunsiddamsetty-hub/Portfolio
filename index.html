@@ -70,6 +70,12 @@
       --side:      clamp(28px, 6vw, 144px);
       --max-content: 1920px;
     }
+    /* Whole pixels only: with a fractional margin the browser rounds the header
+       and the project list separately, and the arrows slip 1px out of line with
+       the theme toggle whenever a row opens. */
+    @supports (width: round(1px, 1px)) {
+      :root { --side: round(clamp(28px, 6vw, 144px), 1px); }
+    }
 
     [data-theme="dark"] {
       --bg:        #0a0a0b;

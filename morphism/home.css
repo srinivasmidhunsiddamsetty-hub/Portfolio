@@ -4,6 +4,16 @@
    dresses the rows.
    ══════════════════════════════════════════════════════════════════════ */
 
+/* ── Header toggle: the same column as the row arrows ─────────────────
+   The light/dark circle and the arrow circles are both 44px, so on scroll
+   an arrow should pass exactly behind the toggle. --arrow-inset is how far
+   a row holds its arrow in from the page margin; the header adds the same.
+   Past --max-content the rows stop growing, so the toggle stops with them. */
+html[data-morphism] { --arrow-inset: 25px; }   /* row: 1px border + 24px padding */
+html[data-morphism] .site-header {
+  padding-right: calc(var(--side) + var(--arrow-inset) + max(0px, 100% - var(--max-content)));
+}
+
 /* ── Hero ────────────────────────────────────────────────────────────
    Stays typographic: the statement over the tubes on the hero colour. */
 html[data-morphism] .hero {
@@ -99,7 +109,7 @@ html[data-morphism] .project-card {
    property, which composes with the launch's `transform` animation, so a
    row launched from its lifted position does not first drop back. */
 html[data-morphism] .project-card.is-open {
-  padding: 0 34px;
+  padding: 0 24px 0 34px;   /* right side unchanged, so the arrow keeps its column */
   border-radius: var(--radius-card);
   border-color: var(--card-border-hover);
   background: var(--card-bg-hover, var(--card-bg));
@@ -167,8 +177,8 @@ html[data-morphism] .p-full  { color: var(--text-secondary); }
 
 
 /* ── The arrow: the one affordance that says "this goes somewhere" ──
-   Always visible, never hover-only. Takes the icon-button form
-   and slides a few pixels toward its destination when the card opens. */
+   Always visible, never hover-only. Takes the icon-button form, and stays
+   in its column when the card opens so it lines up with the header toggle. */
 html[data-morphism] .p-arrow {
   border: 1px solid;
   border-color: var(--icon-border);
@@ -178,7 +188,7 @@ html[data-morphism] .p-arrow {
   transition: transform 250ms ease, box-shadow 250ms ease, background-color 250ms ease;
 }
 html[data-morphism] .project-card.is-open .p-arrow {
-  transform: translateX(var(--arrow-shift, 4px));
+  transform: none;
   background: var(--arrow-bg-open, var(--icon-bg-hover, var(--icon-bg)));
   color: var(--arrow-ink-open, var(--icon-ink));
   box-shadow: var(--icon-shadow-hover);
@@ -191,6 +201,7 @@ html[data-morphism] .project-card:active .p-arrow { box-shadow: var(--icon-shado
    Image on top, then the title with the arrow beside it — on a phone the
    arrow is the only sign the card leads anywhere, so it stays. */
 @media (max-width: 1150px) {
+  html[data-morphism] { --arrow-inset: 17px; }   /* 1px border + 12px padding + 4px arrow margin */
   html[data-morphism] .projects-list { gap: 16px; }
   html[data-morphism] .project-card,
   html[data-morphism] .project-card.is-open {
@@ -217,6 +228,11 @@ html[data-morphism] .project-card:active .p-arrow { box-shadow: var(--icon-shado
     align-self: start;
     margin-right: 4px;
   }
+}
+
+/* The smallest phones: give back the room the toggle's inset takes. */
+@media (max-width: 340px) {
+  html[data-morphism] .site-header .nav-links { gap: 18px; }
 }
 
 
